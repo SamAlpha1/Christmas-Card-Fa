@@ -278,7 +278,7 @@ function jingle(){
   });
 }
 
-var lang=(new URLSearchParams(location.search).get("lang")==="en"||(!new URLSearchParams(location.search).get("lang")&&!(navigator.language||"").toLowerCase().startsWith("fa")))?"en":"fa",current=null,githubUser=null,giftOpen=false;
+var lang=(new URLSearchParams(location.search).get("lang")==="en")?"en":"fa",current=null,githubUser=null,giftOpen=false;
 function setLang(l){
   lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==="fa"?"rtl":"ltr");
   document.getElementById("btnFa").className=(l==="fa"?"on":"");

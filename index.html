@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارت تبریک کریسمس موزیک‌دار 🎄 | Christmas Card — SamAlpha1</title>
+<meta name="description" content="کارت تبریک کریسمس موزیک‌دار و منحصر به فرد برای هر نفر، با هدیه بابانوئل. رایگان، بدون ثبت‌نام. A unique musical Christmas card with a gift from Santa. By SamAlpha1.">
+<style>
+:root{--ink:#fff8ec;--muted:#cfd6f2;--gold:#f6c453;--mint:#4be3b5;--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;transition:background 1s}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 54px;position:relative;z-index:2}
+header{text-align:center}
+h1{margin:8px 0 6px;font-size:clamp(26px,5vw,42px)}
+.sub{color:var(--muted);line-height:1.9;margin:0 auto;max-width:620px}
+.lang{margin-top:12px}
+.lang button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit}
+.lang button.on{color:#241300;background:var(--gold);border-color:var(--gold);font-weight:bold}
+.panel{background:rgba(8,12,34,.72);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:20px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:14px 16px;font-size:17px;font-family:inherit}
+input.ltr{direction:ltr;text-align:left}
+button.go{background:linear-gradient(135deg,var(--gold),#ff9d5c);border:0;border-radius:14px;padding:14px 24px;font-size:16px;font-weight:bold;color:#241300;cursor:pointer;font-family:inherit}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 18px;cursor:pointer;font-family:inherit}
+.hint{color:var(--muted);font-size:13px;line-height:1.8;margin-top:10px}
+.card{margin-top:22px;border-radius:26px;padding:30px 26px;text-align:center;position:relative;overflow:hidden;border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ornaments{font-size:26px;letter-spacing:10px;line-height:1.6;word-break:break-all}
+.tree{font-size:74px;line-height:1.15;margin:6px 0;text-shadow:0 0 34px rgba(246,196,83,.75)}
+.greet{font-size:clamp(24px,4.5vw,36px);margin:8px 0;font-weight:bold}
+.to{font-size:clamp(20px,4vw,30px);color:var(--gold);margin:4px 0}
+.wish{line-height:2.1;font-size:17px;max-width:600px;margin:12px auto}
+.cardid{color:var(--muted);font-size:13px;direction:ltr}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{color:var(--gold)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.santa-zone{margin-top:24px;background:rgba(0,0,0,.28);border:1px dashed var(--gold);border-radius:20px;padding:20px}
+.santa{font-size:84px;line-height:1.1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.giftbox{font-size:76px;cursor:pointer;display:inline-block;transition:transform .35s;animation:wiggle 1.6s ease-in-out infinite;background:none;border:0}
+@keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.06)}}
+.giftbox.open{animation:none;transform:scale(1.25) rotate(0)}
+.gift{display:none;margin-top:16px;background:linear-gradient(150deg,rgba(246,196,83,.22),rgba(255,255,255,.07));border:1px solid var(--gold);border-radius:18px;padding:18px;line-height:2}
+.gift.show{display:block;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.ticket{font-size:22px;font-weight:bold;color:var(--gold);direction:ltr;letter-spacing:2px}
+.lucky{font-size:34px;font-weight:bold;color:var(--mint)}
+a{color:var(--mint)}
+footer{text-align:center;color:var(--muted);margin-top:28px;line-height:2;font-size:14px}
+canvas#dl{display:none}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<header>
+  <div style="font-size:40px">🎄🎶❄️</div>
+  <h1 data-fa="کارت تبریک کریسمس موزیک‌دار" data-en="Musical Christmas Card">کارت تبریک کریسمس موزیک‌دار</h1>
+  <p class="sub" data-fa="کریسمس مبارک رفقا! اسمت رو بزن تا کارت منحصر به فرد خودت ساخته بشه؛ رنگ، تزئین، متن تبریک و حتی ملودی کارت مخصوص خودته. بابانوئل هم یه هدیه مخصوص خودت داره 🎅 رایگان و بدون ثبت‌نام." data-en="Merry Christmas! Enter your name and your one-of-a-kind card is created — colors, ornaments, greeting and melody are yours alone. Santa also has a gift made just for you 🎅 Free, no sign-up.">کریسمس مبارک رفقا! اسمت رو بزن تا کارت منحصر به فرد خودت ساخته بشه؛ رنگ، تزئین، متن تبریک و حتی ملودی کارت مخصوص خودته. بابانوئل هم یه هدیه مخصوص خودت داره 🎅 رایگان و بدون ثبت‌نام.</p>
+  <div class="lang">
+    <button id="btnFa" class="on" type="button">فارسی</button>
+    <button id="btnEn" type="button">English</button>
+  </div>
+</header>
+
+<section class="panel">
+  <form id="form">
+    <input id="name" data-ph-fa="اسمت رو بنویس…" data-ph-en="Your name…" placeholder="اسمت رو بنویس…" autocomplete="off">
+    <input id="github" class="ltr" data-ph-fa="یوزرنیم گیت‌هاب (اختیاری)" data-ph-en="GitHub username (optional)" placeholder="یوزرنیم گیت‌هاب (اختیاری)" autocomplete="off" spellcheck="false">
+    <button class="go" type="submit" data-fa="کارت مخصوص من رو بساز ✨" data-en="Create my unique card ✨">کارت مخصوص من رو بساز ✨</button>
+  </form>
+  <p class="hint" data-fa="همون اسم همیشه همون کارت و همون هدیه رو می‌سازه؛ اسم متفاوت، کارت و هدیه متفاوت. لینک کارت رو بفرست تا گیرنده دقیقاً کارت مخصوص خودش رو باز کنه. موزیک فقط با زدن دکمه پخش شروع می‌شود." data-en="The same name always makes the same card and gift; a different name makes a different one. Send the card link so the recipient opens their exact card. Music starts only when you tap play.">همون اسم همیشه همون کارت و همون هدیه رو می‌سازه؛ اسم متفاوت، کارت و هدیه متفاوت. لینک کارت رو بفرست تا گیرنده دقیقاً کارت مخصوص خودش رو باز کنه. موزیک فقط با زدن دکمه پخش شروع می‌شود.</p>
+  <p class="hint" id="msg" role="status"></p>
+
+  <article class="card" id="card">
+    <div class="ornaments" id="ornaments"></div>
+    <div class="tree">🎄</div>
+    <div class="greet" id="greet">کریسمس مبارک! 🎅</div>
+    <div class="to" id="to"></div>
+    <p class="wish" id="wish"></p>
+    <div class="stats" id="stats" style="display:none"></div>
+    <div class="cardid" id="cardid"></div>
+
+    <div class="santa-zone">
+      <div class="santa" aria-hidden="true">🎅</div>
+      <p style="margin:4px 0;line-height:1.9" data-fa="بابانوئل برای تو یه هدیه آورده؛ روی جعبه بزن تا باز بشه 🎁" data-en="Santa brought you a gift; tap the box to open it 🎁">بابانوئل برای تو یه هدیه آورده؛ روی جعبه بزن تا باز بشه 🎁</p>
+      <button class="giftbox" id="giftbox" type="button" aria-label="Open gift">🎁</button>
+      <div class="gift" id="gift">
+        <div style="font-size:20px;font-weight:bold" data-fa="🎁 بسته شانس و امنیت ۲۰۲۷ تو" data-en="🎁 Your 2027 Luck &amp; Security Pack">🎁 بسته شانس و امنیت ۲۰۲۷ تو</div>
+        <div><span data-fa="عدد شانس سال تازه‌ت:" data-en="Your lucky number for the new year:">عدد شانس سال تازه‌ت:</span> <span class="lucky" id="lucky"></span></div>
+        <div id="giftwish"></div>
+        <div><span data-fa="قول امنیتی مخصوص تو:" data-en="Your personal security resolution:">قول امنیتی مخصوص تو:</span> <b id="resolution"></b></div>
+        <div class="ticket" id="ticket"></div>
+        <div style="color:var(--muted);font-size:13px" data-fa="بلیت طلایی تو؛ فقط برای خوش‌شانسی و یادگاریه، جایزه نقدی نیست ✨" data-en="Your golden ticket — just for luck and keepsake, not a cash prize ✨">بلیت طلایی تو؛ فقط برای خوش‌شانسی و یادگاریه، جایزه نقدی نیست ✨</div>
+        <div class="actions">
+          <button class="go" type="button" id="gift-download" data-fa="دانلود کارت هدیه" data-en="Download gift card">دانلود کارت هدیه</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="go" type="button" id="music">🎵 <span>پخش موزیک کارت من</span></button>
+      <button class="ghost" type="button" id="copy" data-fa="کپی لینک کارت" data-en="Copy card link">کپی لینک کارت</button>
+      <button class="ghost" type="button" id="download" data-fa="دانلود عکس کارت" data-en="Download card image">دانلود عکس کارت</button>
+      <button class="ghost" type="button" id="share" data-fa="اشتراک‌گذاری" data-en="Share">اشتراک‌گذاری</button>
+    </div>
+  </article>
+</section>
+
+<section class="panel" style="text-align:center">
+  <p style="line-height:2;margin:0">
+    <span data-fa="هدیه کوچیک کریسمس از طرف من: ابزارهای رایگان امنیت ایجنت" data-en="A small Christmas gift from me: free agent-security tools">هدیه کوچیک کریسمس از طرف من: ابزارهای رایگان امنیت ایجنت</span><br>
+    <a href="https://github.com/SamAlpha1/SkillTrust">SkillTrust</a> ·
+    <a href="https://github.com/SamAlpha1/awesome-agent-security-skills">Awesome Agent Security Skills</a> ·
+    <a href="https://github.com/SamAlpha1">GitHub</a> ·
+    <a href="https://x.com/SamAlpha_">X @SamAlpha_</a>
+  </p>
+</section>
+
+<footer>
+  <span data-fa="اول اسکن کن، بعد اعتماد کن." data-en="Scan first. Trust second.">اول اسکن کن، بعد اعتماد کن.</span><br>
+  <b>SamAlpha1</b> · <a href="https://github.com/SamAlpha1">github.com/SamAlpha1</a> · <a href="https://x.com/SamAlpha_">@SamAlpha_</a>
+</footer>
+</div>
+<canvas id="dl" width="1200" height="800"></canvas>
+
+<script>
+"use strict";
+function hashCode(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickR(r,list){return list[Math.floor(r()*list.length)]}
+
+var PALETTES=[
+ {bg:"linear-gradient(160deg,#5b0f16,#123d24)",card:"linear-gradient(165deg,#7a1622,#14532d)",accent:"#f6c453"},
+ {bg:"linear-gradient(160deg,#0a1e4a,#3b0f4f)",card:"linear-gradient(165deg,#122a66,#4c1d95)",accent:"#ffd166"},
+ {bg:"linear-gradient(160deg,#042f2e,#5b0f16)",card:"linear-gradient(165deg,#065f46,#7f1d1d)",accent:"#fde68a"},
+ {bg:"linear-gradient(160deg,#1e1b4b,#831843)",card:"linear-gradient(165deg,#312e81,#9d174d)",accent:"#fcd34d"},
+ {bg:"linear-gradient(160deg,#082f49,#134e4a)",card:"linear-gradient(165deg,#0c4a6e,#115e59)",accent:"#fbbf24"},
+ {bg:"linear-gradient(160deg,#3f1d02,#14532d)",card:"linear-gradient(165deg,#713f12,#166534)",accent:"#fef3c7"},
+ {bg:"linear-gradient(160deg,#111827,#7f1d1d)",card:"linear-gradient(165deg,#1f2937,#991b1b)",accent:"#f6c453"},
+ {bg:"linear-gradient(160deg,#2e1065,#0f766e)",card:"linear-gradient(165deg,#4c1d95,#0d9488)",accent:"#fde68a"}];
+var ORNAMENTS=["🔴","🟡","🔵","🟢","⭐","✨","❄️","🔔","🎀","🕯️","🍬","🌟"];
+var GREET_FA=["کریسمس مبارک! 🎅","کریسمست مبارک، رفیق! 🎄","کریسمس شاد و پرنور! 🌟","کریسمست پر از نور و لبخند! ✨"];
+var GREET_EN=["Merry Christmas! 🎅","Merry Christmas, friend! 🎄","A bright and merry Christmas! 🌟","Warmest Christmas wishes! ✨"];
+var WISH_FA=[
+"امسال درخت آرزوهات پر از چراغ‌های روشن باشه و هر شاخه‌ش یه خبر خوب بیاره",
+"برف امسال روی همه خستگی‌هات بشینه و سال تازه با یه شروع تمیز و پرامید بیاد",
+"زنگ‌های کریسمس امسال برای تو خبرهای خوب بزنن؛ سلامتی، رفاقت و یه موفقیت بزرگ",
+"نور این شب‌های سرد، راه سال تازه‌ت رو روشن کنه و دلت همیشه گرم بمونه",
+"امسال هدیه‌ت از زندگی، آرامش و آدم‌های درست باشه؛ کریسمست پر از لبخند",
+"ستاره بالای درختت امسال پرنورتر از همیشه باشه و آرزوهات یکی‌یکی برسن"];
+var WISH_EN=[
+"May your tree of wishes glow with bright lights and every branch bring good news",
+"May this year's snow settle over every tired day and the new year start clean and hopeful",
+"May the Christmas bells ring good news for you: health, friendship and one big win",
+"May the light of these cold nights brighten your new year and keep your heart warm",
+"May life gift you calm and the right people this year; a Christmas full of smiles",
+"May the star on your tree shine brighter than ever and your wishes arrive one by one"];
+var RES_FA=[
+"قبل از نصب هر اسکیل ایجنت، اول با SkillTrust اسکنش می‌کنم",
+"نسخه همه پکیج‌های MCP رو پین می‌کنم تا تغییر ناگهانی غافلگیرم نکنه",
+"به هیچ ایجنتی دسترسی کل فایل‌سیستم نمی‌دم؛ فقط همون‌قدر که لازمه",
+"رازها رو از کانفیگ‌ها بیرون می‌کشم و جاشون رو امن می‌کنم",
+"قبل از هر کامیت، هوک امنیتی اجرا می‌شه و یافته بحرانی جلوش رو می‌گیره",
+"چک‌لیست ۱۵ دقیقه‌ای قبل از نصب رو برای هر ابزار تازه اجرا می‌کنم"];
+var RES_EN=[
+"Scan every agent skill with SkillTrust before installing it",
+"Pin every MCP package version so a rug-pull cannot surprise me",
+"Never grant an agent the whole filesystem; least privilege only",
+"Move secrets out of configs and keep them somewhere safe",
+"Run a security hook before every commit; critical findings block it",
+"Run the 15-minute pre-install checklist for every new tool"];
+var GIFTWISH_FA=[
+"بابانوئل می‌گه امسال یه درِ تازه به روت باز می‌شه؛ با خیال راحت ازش رد شو",
+"بابانوئل برات یه سال پر از آدم‌های درست و خبرهای خوب کنار گذاشته",
+"بابانوئل می‌گه ستاره‌ت امسال پرنورتره؛ آرزوت رو بلند بگو",
+"بابانوئل یه مشت شانس اضافه توی جیبت گذاشته؛ خرجش کن برای شروع‌های تازه"];
+var GIFTWISH_EN=[
+"Santa says a new door opens for you this year; walk through it with confidence",
+"Santa saved you a year of the right people and good news",
+"Santa says your star shines brighter this year; say your wish out loud",
+"Santa slipped extra luck into your pocket; spend it on fresh starts"];
+
+function cardFor(name){
+  var key=name.trim().toLowerCase();
+  var seed=hashCode("christmas-2026:"+key);
+  var r=rng(seed);
+  var palette=PALETTES[Math.floor(r()*PALETTES.length)];
+  var ornaments="",n=14+Math.floor(r()*10);
+  for(var i=0;i<n;i++)ornaments+=pickR(r,ORNAMENTS);
+  var greetIdx=Math.floor(r()*GREET_FA.length);
+  var wishIdx=Math.floor(r()*WISH_FA.length);
+  var tempo=112+Math.floor(r()*36);
+  var transpose=Math.floor(r()*7)-3;
+  var bell=Math.floor(r()*3);
+  var lucky=1+Math.floor(r()*99);
+  var resIdx=Math.floor(r()*RES_FA.length);
+  var giftWishIdx=Math.floor(r()*GIFTWISH_FA.length);
+  var ticket="🎟️ GOLD-"+(seed>>>4).toString(36).toUpperCase().padStart(6,"0");
+  var id="XMAS26-"+seed.toString(36).toUpperCase().padStart(7,"0");
+  return {name:name.trim(),seed:seed,palette:palette,ornaments:ornaments,greetIdx:greetIdx,
+    wishIdx:wishIdx,tempo:tempo,transpose:transpose,bell:bell,lucky:lucky,resIdx:resIdx,
+    giftWishIdx:giftWishIdx,ticket:ticket,snowSeed:seed^0x9e3779b9,id:id};
+}
+
+var snowRaf=null;
+function startSnow(seed){
+  var c=document.getElementById("snow"),x=c.getContext("2d");
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  resize();addEventListener("resize",resize);
+  var r=rng(seed),count=70+Math.floor(r()*90),flakes=[];
+  for(var i=0;i<count;i++)flakes.push({x:r()*innerWidth,y:r()*innerHeight,rad:1+r()*3,sp:.4+r()*1.4,ph:r()*6.28});
+  if(snowRaf)cancelAnimationFrame(snowRaf);
+  (function tick(t){
+    x.clearRect(0,0,c.width,c.height);x.fillStyle="rgba(255,255,255,.9)";
+    flakes.forEach(function(f){
+      f.y+=f.sp;f.x+=Math.sin(t/900+f.ph)*.4;
+      if(f.y>c.height+4){f.y=-4;f.x=Math.random()*c.width}
+      x.beginPath();x.arc(f.x,f.y,f.rad,0,6.29);x.fill();
+    });
+    snowRaf=requestAnimationFrame(tick);
+  })(0);
+}
+
+/* Jingle Bells — public-domain melody, synthesized live, seeded variation */
+var MELODY=[
+[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4]];
+var audioCtx=null,playing=false,playTimer=null,nodes=[];
+function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
+function playMusic(card){
+  stopMusic();
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  playing=true;updateMusicBtn();
+  var beat=60/card.tempo,t=audioCtx.currentTime+0.08,types=["triangle","sine","square"];
+  MELODY.forEach(function(n){
+    var dur=n[1]*beat;
+    if(n[0]>0){
+      [[types[card.bell%3],1,0.22],["sine",2,0.06]].forEach(function(v){
+        var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type=v[0];o.frequency.value=midiHz(n[0]+card.transpose)*v[1];
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(v[2],t+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.95);
+        o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur);nodes.push(o);
+      });
+    }
+    t+=dur;
+  });
+  playTimer=setTimeout(function(){playing=false;updateMusicBtn()},(t-audioCtx.currentTime)*1000);
+}
+function stopMusic(){
+  if(playTimer)clearTimeout(playTimer);
+  nodes.forEach(function(o){try{o.stop()}catch(e){}});nodes=[];
+  playing=false;updateMusicBtn();
+}
+function updateMusicBtn(){
+  document.getElementById("music").innerHTML=playing
+    ?"⏸️ <span>"+(lang==="fa"?"توقف موزیک":"Stop music")+"</span>"
+    :"🎵 <span>"+(lang==="fa"?"پخش موزیک کارت من":"Play my card's music")+"</span>";
+}
+function jingle(){
+  /* short bell arpeggio when the gift opens */
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  var t=audioCtx.currentTime+0.03;
+  [76,79,84,88].forEach(function(m,i){
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=midiHz(m);
+    g.gain.setValueAtTime(0.0001,t+i*0.11);
+    g.gain.exponentialRampToValueAtTime(0.18,t+i*0.11+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.11+0.6);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t+i*0.11);o.stop(t+i*0.11+0.65);
+  });
+}
+
+var lang="fa",current=null,githubUser=null,giftOpen=false;
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==="fa"?"rtl":"ltr");
+  document.getElementById("btnFa").className=(l==="fa"?"on":"");
+  document.getElementById("btnEn").className=(l==="en"?"on":"");
+  document.querySelectorAll("[data-fa]").forEach(function(n){n.textContent=n.getAttribute("data-"+l)});
+  document.querySelectorAll("[data-ph-fa]").forEach(function(n){n.placeholder=n.getAttribute("data-ph-"+l)});
+  if(current)render(current,false);
+  updateMusicBtn();
+}
+document.getElementById("btnFa").addEventListener("click",function(){setLang("fa")});
+document.getElementById("btnEn").addEventListener("click",function(){setLang("en")});
+function msg(t){document.getElementById("msg").textContent=t||""}
+
+function render(card,updateUrl){
+  current=card;
+  document.body.style.background=card.palette.bg;
+  var el=document.getElementById("card");
+  el.style.background=card.palette.card;el.style.borderColor=card.palette.accent;
+  document.getElementById("ornaments").textContent=card.ornaments;
+  document.getElementById("greet").textContent=(lang==="fa"?GREET_FA:GREET_EN)[card.greetIdx];
+  document.getElementById("to").textContent=(lang==="fa"?"برای ":"For ")+card.name+" 🎁";
+  document.getElementById("wish").textContent=(lang==="fa"?WISH_FA:WISH_EN)[card.wishIdx];
+  document.getElementById("cardid").textContent="Card № "+card.id+" · ♪ "+card.tempo+" bpm";
+  document.getElementById("lucky").textContent=card.lucky.toLocaleString(lang==="fa"?"fa-IR":"en-US");
+  document.getElementById("giftwish").textContent=(lang==="fa"?GIFTWISH_FA:GIFTWISH_EN)[card.giftWishIdx];
+  document.getElementById("resolution").textContent=(lang==="fa"?RES_FA:RES_EN)[card.resIdx];
+  document.getElementById("ticket").textContent=card.ticket;
+  startSnow(card.snowSeed);
+  if(updateUrl){
+    var p=new URLSearchParams();p.set("name",card.name);
+    var gh=document.getElementById("github").value.trim().replace(/^@/,"");
+    if(gh)p.set("gh",gh);
+    history.replaceState(null,"","?"+p.toString());
+  }
+  renderStats();
+}
+function renderStats(){
+  var s=document.getElementById("stats");
+  if(!githubUser){s.style.display="none";return}
+  s.style.display="flex";s.innerHTML="";
+  [[githubUser.public_repos,lang==="fa"?"ریپوی عمومی":"public repos"],
+   [githubUser.followers,lang==="fa"?"فالوور":"followers"]].forEach(function(pair){
+    var d=document.createElement("div");d.className="stat";
+    var b=document.createElement("b");b.textContent=Number(pair[0]||0).toLocaleString(lang==="fa"?"fa-IR":"en-US");
+    d.appendChild(b);d.appendChild(document.createTextNode(" "+pair[1]));s.appendChild(d);
+  });
+  var a=document.createElement("div");a.className="stat";
+  a.textContent="@"+githubUser.login;a.dir="ltr";s.appendChild(a);
+}
+function loadGithub(username){
+  githubUser=null;renderStats();
+  if(!username)return;
+  fetch("https://api.github.com/users/"+encodeURIComponent(username),{headers:{"Accept":"application/vnd.github+json"}})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(u){githubUser=u;renderStats()})
+  .catch(function(){msg(lang==="fa"?"آمار گیت‌هاب خوانده نشد (یوزرنیم یا سقف API)؛ کارت و هدیه‌ت سر جاشه.":"GitHub stats could not be loaded (username or API limit); your card and gift are fine.")});
+}
+
+document.getElementById("form").addEventListener("submit",function(ev){
+  ev.preventDefault();msg("");
+  var name=document.getElementById("name").value.trim();
+  if(!name){msg(lang==="fa"?"اول اسمت رو بنویس تا کارت و هدیه مخصوص خودت ساخته بشه.":"Enter your name first so your unique card and gift can be created.");return}
+  stopMusic();giftOpen=false;
+  document.getElementById("gift").className="gift";
+  document.getElementById("giftbox").className="giftbox";
+  document.getElementById("giftbox").textContent="🎁";
+  render(cardFor(name),true);
+  loadGithub(document.getElementById("github").value.trim().replace(/^@/,""));
+});
+document.getElementById("giftbox").addEventListener("click",function(){
+  if(giftOpen)return;giftOpen=true;
+  this.className="giftbox open";this.textContent="🎉";
+  document.getElementById("gift").className="gift show";
+  jingle();
+});
+document.getElementById("music").addEventListener("click",function(){
+  if(!current)return;
+  if(playing)stopMusic();else playMusic(current);
+});
+document.getElementById("copy").addEventListener("click",function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){
+    msg(lang==="fa"?"لینک کارت کپی شد؛ بفرستش برای صاحب کارت 🎁":"Card link copied; send it to its owner 🎁");
+  });
+});
+document.getElementById("share").addEventListener("click",function(){
+  var text=lang==="fa"?"کارت تبریک کریسمس موزیک‌دارت آماده‌ست و بابانوئل برات هدیه داره 🎄🎅":"Your musical Christmas card is ready and Santa has a gift for you 🎄🎅";
+  if(navigator.share)navigator.share({title:document.title,text:text,url:location.href}).catch(function(){});
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+location.href);msg(lang==="fa"?"متن اشتراک‌گذاری کپی شد.":"Share text copied.")}
+});
+function drawCard(giftMode){
+  var c=document.getElementById("dl"),x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,"#123d24");g.addColorStop(1,"#5b0f16");
+  x.fillStyle=g;x.fillRect(0,0,1200,800);
+  x.strokeStyle=current.palette.accent;x.lineWidth=5;x.strokeRect(26,26,1148,748);
+  x.textAlign="center";x.fillStyle="#fff8ec";
+  x.font="90px Arial";x.fillText(giftMode?"🎅🎁":"🎄",600,165);
+  x.font="bold 56px Arial";
+  x.fillText(giftMode?"Santa's Gift for You":"Merry Christmas!",600,262);
+  x.fillStyle=current.palette.accent;x.font="bold 50px Arial";
+  x.fillText(("For "+current.name).slice(0,34),600,340);
+  x.fillStyle="#fff8ec";x.font="32px Arial";
+  if(giftMode){
+    x.fillText("🍀 Lucky number: "+current.lucky,600,425);
+    wrap(x,RES_EN[current.resIdx],600,490,980,44);
+    x.fillStyle="#f6c453";x.font="bold 38px Arial";
+    x.fillText(current.ticket,600,625);
+  }else{
+    wrap(x,WISH_EN[current.wishIdx],600,440,980,46);
+  }
+  x.fillStyle="#cfd6f2";x.font="26px Arial";
+  x.fillText("Card № "+current.id+" · Scan first. Trust second. — SamAlpha1",600,725);
+  var a=document.createElement("a");
+  a.download=(giftMode?"santa-gift-":"christmas-card-")+current.id+".png";
+  a.href=c.toDataURL("image/png");a.click();
+}
+document.getElementById("download").addEventListener("click",function(){if(current)drawCard(false)});
+document.getElementById("gift-download").addEventListener("click",function(){if(current)drawCard(true)});
+function wrap(x,text,cx,y,maxW,lh){
+  var words=text.split(" "),line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(x.measureText(test).width>maxW&&line){x.fillText(line,cx,y);line=w;y+=lh}else line=test;
+  });
+  if(line)x.fillText(line,cx,y);
+}
+
+(function init(){
+  var p=new URLSearchParams(location.search);
+  var name=p.get("name"),gh=p.get("gh");
+  if(name)document.getElementById("name").value=name;
+  if(gh)document.getElementById("github").value=gh;
+  render(cardFor(name||"SamAlpha1"),false);
+  if(gh)loadGithub(gh);
+})();
+</script>
+</body>
+</html>
